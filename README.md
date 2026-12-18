@@ -58,5 +58,5 @@ flutter test
 
 - **Tool:** Claude Code (Anthropic's AI coding assistant).
 - **What it did:** wrote the code and tests from the assignment brief, following the folder structure of the course sample repository (bits-ride-demo).
-- **What I did:** gave it the requirements, reviewed the code, ran the app and the tests on Android, and recorded the demo.
+- **What I did:** gave it the requirements, reviewed the code, ran the app and the tests on Android, and recorded the demo. I also made sure I understood how local storage works in the app: the to-do list is saved on the device with shared_preferences after every change and loaded again when the app starts, so it is kept after the app is closed.
 - **Justification:** the goal of the assignment is to practise theme setting, routing, animation, state management and navigation. Using AI for the boilerplate let me spend my time reading and testing how each of those parts works, rather than typing it out.
