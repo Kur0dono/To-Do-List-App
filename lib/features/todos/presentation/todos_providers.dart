@@ -3,13 +3,25 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../domain/models.dart';
+import '../../../domain/todo_repository.dart';
 
-/// All to-dos, newest first. Kept in memory only.
+/// Opened before the app starts and supplied in main() with overrideWithValue.
+final todoRepositoryProvider = Provider<TodoRepository>(
+  (ref) => throw UnimplementedError('Override todoRepositoryProvider'),
+);
+
+/// All to-dos, newest first. Saved to the device after every change.
 class TodosNotifier extends Notifier<List<Todo>> {
-  var _nextId = 0;
+  late int _nextId;
 
   @override
-  List<Todo> build() => const [];
+  List<Todo> build() {
+    final repo = ref.watch(todoRepositoryProvider);
+    listenSelf((_, todos) => repo.save(todos));
+    final todos = repo.load();
+    _nextId = todos.fold(0, (n, t) => max(n, int.parse(t.id) + 1));
+    return todos;
+  }
 
   void add(String title, String description) => state = [
         Todo(

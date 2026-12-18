@@ -18,4 +18,18 @@ class Todo {
         description: description ?? this.description,
         isDone: isDone ?? this.isDone,
       );
+
+  factory Todo.fromJson(Map<String, dynamic> json) => Todo(
+        id: json['id'] as String,
+        title: json['title'] as String,
+        description: json['description'] as String,
+        isDone: json['isDone'] as bool,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'description': description,
+        'isDone': isDone,
+      };
 }

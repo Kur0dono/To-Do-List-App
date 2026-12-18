@@ -8,6 +8,15 @@ A two-screen Flutter to-do app for Android, built with Riverpod and GoRouter.
 - **Mark done:** tap the checkbox; the title is crossed out.
 - **Delete with Undo:** swipe a to-do to the left, then tap **Undo** on the snackbar to bring it back.
 - **Details screen:** tap a to-do to see its title and full description. Tap the pencil icon to edit it.
+- **Saved on the device:** to-dos are still there after the app is closed and reopened.
+
+## Keeping data after a restart (shared_preferences)
+
+`shared_preferences` stores small key-value data on the device. The app uses it like this:
+
+1. `main()` opens storage before the app starts (`LocalTodoRepository.open()`) and hands it to Riverpod with `overrideWithValue`.
+2. When `TodosNotifier` builds, it loads the saved list, so the first frame already shows your to-dos.
+3. `listenSelf` saves the whole list as one JSON string every time it changes (add, edit, mark done, delete, undo).
 
 ## What it exercises
 
@@ -22,15 +31,19 @@ A two-screen Flutter to-do app for Android, built with Riverpod and GoRouter.
 
 ```
 lib/
-  main.dart                    ProviderScope + MaterialApp.router
+  main.dart                    opens storage, ProviderScope + MaterialApp.router
   app/                         router and theme
-  domain/models.dart           Todo model
-  features/todos/presentation/
-    home_screen.dart           screen 1: the list
-    todo_detail_screen.dart    screen 2: details
-    todos_providers.dart       Riverpod state
-    widgets/todo_form_sheet.dart  add/edit bottom sheet
-test/widget_test.dart          add → mark done → delete with Undo → edit
+  domain/
+    models.dart                Todo model (+ JSON)
+    todo_repository.dart       storage interface
+  features/todos/
+    data/local_todo_repository.dart  shared_preferences implementation
+    presentation/
+      home_screen.dart         screen 1: the list
+      todo_detail_screen.dart  screen 2: details
+      todos_providers.dart     Riverpod state
+      widgets/todo_form_sheet.dart  add/edit bottom sheet
+test/widget_test.dart          restart keeps data; add → mark done → delete with Undo → edit
 ```
 
 ## Run

@@ -1,11 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/router.dart';
 import 'app/theme.dart';
+import 'features/todos/data/local_todo_repository.dart';
+import 'features/todos/presentation/todos_providers.dart';
 
-void main() {
-  runApp(const ProviderScope(child: TodoApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final repo = await LocalTodoRepository.open();
+  runApp(ProviderScope(
+    overrides: [todoRepositoryProvider.overrideWithValue(repo)],
+    child: const TodoApp(),
+  ));
 }
 
 class TodoApp extends ConsumerWidget {

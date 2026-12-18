@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,6 +17,7 @@ class HomeScreen extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
         content: Text('Deleted "${removed.title}"'),
+        persist: false, // snack bars with an action stay forever by default
         action: SnackBarAction(
           label: 'Undo',
           onPressed: () => todos.restore(index, removed),
